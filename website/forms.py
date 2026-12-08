@@ -66,7 +66,7 @@ class ProgrammeApplicationForm(forms.ModelForm):
             "programme": forms.Select(),
             "background": forms.Textarea(attrs={
                 "rows": 4,
-                "placeholder": "Tell us about your education, work or relevant experience (optional).",
+                "placeholder": "Tell us about your background, work or relevant experience (optional).",
             }),
             "motivation": forms.Textarea(attrs={
                 "rows": 5,
