@@ -57,7 +57,7 @@ class ProgrammeApplication(models.Model):
     programme = models.CharField(max_length=40, choices=Programme.choices)
     background = models.TextField(
         blank=True,
-        help_text="Tell us about your education, work or relevant experience.",
+        help_text="Tell us about your background, work or relevant experience.",
     )
     motivation = models.TextField(
         help_text="Why are you interested in this programme?",
