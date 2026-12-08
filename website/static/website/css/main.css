@@ -1632,21 +1632,35 @@ ul {
 }
 
 .leader-quote {
+    position: relative;
     font-family: var(--font-heading);
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     font-weight: 700;
     font-style: italic;
+    color: var(--navy);
+    line-height: 1.65;
+    background: #F4EBD0;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: var(--space-lg) var(--space-xl);
+    margin: var(--space-lg) 0 var(--space-md);
+}
+
+.leader-quote::before {
+    content: "“";
+    display: block;
     color: var(--teal);
-    line-height: 1.5;
-    padding-left: var(--space-md);
-    margin-bottom: var(--space-md);
-    border-left: 3px solid var(--gold);
+    font-family: Georgia, serif;
+    font-size: 2.6rem;
+    font-style: normal;
+    line-height: 0.7;
+    margin-bottom: var(--space-sm);
 }
 
 .leader-message {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: var(--text-secondary);
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 
