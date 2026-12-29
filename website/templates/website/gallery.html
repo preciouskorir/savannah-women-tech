@@ -1,37 +1,51 @@
 {% extends 'website/base.html' %}
 {% load static %}
 
-{% block title %}Gallery{% endblock %}
-{% block meta_description %}Moments from Savannah Women Tech's Nurturing Generation Next community engagement in Mogotio, Kenya, on 27 December 2026.{% endblock %}
+{% block title %}Nurturing Generation Next | Gallery{% endblock %}
+{% block meta_description %}Photographs from Savannah Women Tech's Nurturing Generation Next community engagement in Mogotio, Kenya, on 27 December 2026.{% endblock %}
 {% block og_title %}Nurturing Generation Next | Savannah Women Tech{% endblock %}
-{% block og_description %}A first community engagement in Mogotio, bringing parents, caregivers and young girls together to explore confidence, digital skills and future opportunities.{% endblock %}
+{% block og_description %}A photo story from Savannah Women Tech's first community engagement in Mogotio, Kenya.{% endblock %}
 
 {% block extra_css %}
 <style>
-    .gallery-story { max-width: 900px; margin: 0 auto 2.5rem; }
-    .gallery-story .eyebrow { color: var(--teal); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
-    .gallery-story h2 { color: var(--navy); font-size: clamp(1.5rem, 3vw, 2.2rem); margin: .5rem 0 1rem; }
-    .gallery-story p { color: var(--text-secondary); margin: 0 0 1rem; line-height: 1.8; }
-    .gallery-credit { border-left: 3px solid var(--gold); padding: .8rem 1rem; margin: 1.25rem 0; background: var(--off-white); border-radius: 0 8px 8px 0; }
-    .gallery-credit p { margin: 0; }
-    .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 1.15rem; }
-    .gallery-photo { min-width: 0; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 22px rgba(27,38,59,.08); }
-    .gallery-photo button { display: block; width: 100%; border: 0; padding: 0; background: #e9ecef; cursor: zoom-in; }
-    .gallery-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
-    .gallery-photo button:hover img { transform: scale(1.025); }
-    .gallery-caption { padding: .9rem 1rem 1rem; }
-    .gallery-caption strong { display: block; color: var(--navy); font-family: var(--font-heading); font-size: .9rem; margin-bottom: .25rem; }
-    .gallery-caption span { display: block; color: var(--text-muted); font-size: .82rem; line-height: 1.5; }
-    .gallery-note { max-width: 900px; margin: 1.5rem auto 0; color: var(--text-muted); font-size: .82rem; }
-    .gallery-lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 2rem; background: rgba(9,16,29,.94); }
+    .gallery-section { padding-top: clamp(2rem, 5vw, 4.5rem); }
+    .gallery-inner { width: min(1440px, calc(100% - 2.5rem)); margin: 0 auto; }
+    .gallery-intro { max-width: 760px; margin: 0 auto 2.25rem; text-align: center; }
+    .gallery-kicker { display: inline-flex; align-items: center; gap: .55rem; color: var(--teal, #006D77); font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .gallery-kicker::before, .gallery-kicker::after { content: ''; width: 22px; height: 1px; background: var(--gold, #D4A017); }
+    .gallery-intro h2 { color: var(--navy, #1B263B); font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.08; margin: .8rem 0 1rem; }
+    .gallery-intro p { color: var(--text-secondary, #596273); line-height: 1.8; margin: 0 auto .8rem; }
+    .gallery-meta { color: var(--teal, #006D77); font-size: .83rem; font-weight: 700; letter-spacing: .03em; }
+    .gallery-credits { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin: 1.25rem 0 2.5rem; }
+    .gallery-credit { border: 1px solid rgba(0,109,119,.18); background: rgba(244,235,208,.42); color: var(--navy, #1B263B); border-radius: 999px; padding: .55rem .9rem; font-size: .82rem; }
+    .gallery-credit strong { color: var(--teal, #006D77); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .gallery-card { min-width: 0; overflow: hidden; border-radius: 15px; background: #fff; border: 1px solid rgba(27,38,59,.08); box-shadow: 0 8px 28px rgba(27,38,59,.075); transition: transform .25s ease, box-shadow .25s ease; }
+    .gallery-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(27,38,59,.13); }
+    .gallery-open { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; overflow: hidden; background: linear-gradient(135deg, #e8eeee, #f4ebd0); cursor: zoom-in; }
+    .gallery-open::after { content: '↗'; position: absolute; right: .75rem; bottom: .75rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: #fff; background: rgba(27,38,59,.78); font-size: 1rem; opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease; }
+    .gallery-open:hover::after, .gallery-open:focus-visible::after { opacity: 1; transform: translateY(0); }
+    .gallery-open img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .gallery-open:hover img { transform: scale(1.045); }
+    .gallery-caption { min-height: 76px; padding: .85rem .95rem 1rem; border-top: 2px solid var(--gold, #D4A017); }
+    .gallery-caption strong { display: block; margin-bottom: .25rem; color: var(--navy, #1B263B); font-size: .9rem; }
+    .gallery-caption span { display: block; color: var(--text-muted, #687385); font-size: .79rem; line-height: 1.5; }
+    .gallery-note { max-width: 900px; margin: 1.5rem auto 0; padding: .9rem 1rem; border-left: 3px solid var(--gold, #D4A017); color: var(--text-muted, #687385); background: rgba(244,235,208,.35); font-size: .8rem; line-height: 1.6; }
+    .gallery-lightbox { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 3.5rem 4.5rem; background: rgba(8,15,28,.96); }
     .gallery-lightbox.is-open { display: flex; }
-    .gallery-lightbox figure { max-width: min(1100px, 94vw); max-height: 90vh; margin: 0; text-align: center; }
-    .gallery-lightbox img { max-height: 78vh; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
-    .gallery-lightbox figcaption { color: #fff; padding: .8rem; }
-    .gallery-lightbox-close { position: absolute; top: 1rem; right: 1.25rem; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; width: 42px; height: 42px; font-size: 1.5rem; cursor: pointer; }
-    @media (max-width: 800px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 540px) { .gallery-section { padding-left: 1rem; padding-right: 1rem; } .gallery-grid { grid-template-columns: 1fr; } .gallery-photo img { aspect-ratio: 4 / 3; } .gallery-lightbox { padding: 1rem; } }
-    @media (prefers-reduced-motion: reduce) { .gallery-photo img { transition: none; } }
+    .gallery-lightbox figure { display: flex; flex-direction: column; align-items: center; max-width: min(1200px, 92vw); max-height: 90vh; margin: 0; }
+    .gallery-lightbox img { display: block; max-width: 100%; max-height: 78vh; width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 18px 60px rgba(0,0,0,.35); }
+    .gallery-lightbox figcaption { max-width: 760px; padding: 1rem .5rem 0; color: #fff; text-align: center; line-height: 1.5; }
+    .gallery-lightbox-control { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.42); border-radius: 50%; color: #fff; background: rgba(255,255,255,.08); cursor: pointer; font-size: 1.5rem; }
+    .gallery-lightbox-close { top: 1.1rem; right: 1.25rem; }
+    .gallery-lightbox-prev { left: 1.2rem; top: 50%; transform: translateY(-50%); }
+    .gallery-lightbox-next { right: 1.2rem; top: 50%; transform: translateY(-50%); }
+    .gallery-lightbox-count { position: absolute; top: 1.5rem; left: 1.5rem; color: rgba(255,255,255,.75); font-size: .82rem; letter-spacing: .08em; }
+    .gallery-open:focus-visible, .gallery-lightbox-control:focus-visible { outline: 3px solid var(--gold, #D4A017); outline-offset: 3px; }
+    @media (max-width: 1050px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } .gallery-inner { width: min(100% - 1.25rem, 1440px); } .gallery-caption { padding: .7rem .75rem .85rem; } }
+    @media (max-width: 460px) { .gallery-grid { grid-template-columns: 1fr; } .gallery-open { aspect-ratio: 16 / 10; } .gallery-lightbox { padding: 4rem 1rem 2rem; } .gallery-lightbox-prev { left: .55rem; } .gallery-lightbox-next { right: .55rem; } }
+    @media (prefers-reduced-motion: reduce) { .gallery-card, .gallery-open img, .gallery-open::after { transition: none; } }
 </style>
 {% endblock %}
 
@@ -45,92 +59,111 @@
 
 <section class="gallery-section fade-in">
     <div class="gallery-inner">
-        <article class="gallery-story">
-            <span class="eyebrow">Community engagement · Mogotio, Kenya · 27 December 2026</span>
+        <header class="gallery-intro">
+            <span class="gallery-kicker">A community story</span>
             <h2>Nurturing Generation Next</h2>
-            <p>Savannah Women Tech began its engagement with the Mogotio community through <em>Nurturing Generation Next</em>, an introductory programme bringing together parents, caregivers and young girls to explore opportunities for the next generation.</p>
-            <p>Maureen introduced Savannah Women Tech to members of the community, sharing the organisation's mission and the opportunities it seeks to create for women and young people.</p>
-            <p>Winnie led the delivery of the <em>Nurturing Generation Next</em> programme, engaging participants in conversations about nurturing girls' confidence, curiosity, digital skills and future opportunities.</p>
-            <p>The warm reception from parents and caregivers, together with the enthusiasm and curiosity shown by the young girls, made the engagement an encouraging beginning to Savannah's work with the community. It was an important first step towards building relationships, creating awareness and opening pathways for future opportunities.</p>
-            <div class="gallery-credit"><p><strong>Programme delivery:</strong> Winnie, the facilitator pictured wearing glasses.</p></div>
-            <div class="gallery-credit"><p><strong>Introduction to Savannah:</strong> Maureen, pictured introducing the organisation to the group.</p></div>
-        </article>
+            <p>Savannah Women Tech began its engagement with the Mogotio community through an introductory programme bringing together parents, caregivers and young girls to explore confidence, digital skills and future opportunities.</p>
+            <p>The warm welcome from families and the curiosity shown by the young girls made this an encouraging first step towards building relationships and opening pathways for the next generation.</p>
+            <div class="gallery-meta">Mogotio, Kenya <span aria-hidden="true">·</span> 27 December 2026</div>
+        </header>
+
+        <div class="gallery-credits" aria-label="Event team credits">
+            <span class="gallery-credit"><strong>Winnie Rono</strong> · Advocacy and Partnerships Lead; programme facilitator</span>
+            <span class="gallery-credit"><strong>Marion Keitany</strong> · Introduced Savannah to the community</span>
+            <span class="gallery-credit"><strong>Agnes Chesumbai</strong> · Director of Operations</span>
+        </div>
 
         <div class="gallery-grid" aria-label="Nurturing Generation Next event photographs">
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_01_web.jpg' %}" data-caption="Winnie facilitating the Nurturing Generation Next programme." aria-label="Enlarge photograph: Winnie facilitating the programme">
-                    <img src="{% static 'website/images/Savannah_NGN_Mogotio_01_web.jpg' %}" alt="Winnie, wearing glasses, facilitating the Nurturing Generation Next programme beside the Savannah banner" loading="lazy">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="Winnie Rono, Advocacy and Partnerships Lead at Savannah Women Tech, facilitating the Nurturing Generation Next programme." aria-label="Enlarge photograph: Winnie Rono facilitating the programme">
+                    <img src="{% static 'website/images/Savannah_NGN_Mogotio_01_web.jpg' %}" alt="Winnie Rono facilitating the Nurturing Generation Next programme beside the Savannah Women Tech banner" loading="lazy">
                 </button>
-                <div class="gallery-caption"><strong>Programme facilitation</strong><span>Winnie leading the Nurturing Generation Next session.</span></div>
+                <div class="gallery-caption"><strong>Programme facilitation</strong><span>Winnie Rono · Advocacy and Partnerships Lead</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_02_web.jpg' %}" data-caption="Savannah Women Tech team members taking part in the Mogotio engagement." aria-label="Enlarge photograph: Savannah team members">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="Savannah Women Tech team members taking part in the Mogotio community engagement." aria-label="Enlarge photograph: Savannah team members">
                     <img src="{% static 'website/images/Savannah_NGN_Mogotio_02_web.jpg' %}" alt="Savannah Women Tech team members at the Mogotio engagement" loading="lazy">
                 </button>
                 <div class="gallery-caption"><strong>Team participation</strong><span>Savannah team members supporting the community engagement.</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_03_web.jpg' %}" data-caption="A community moment during the Mogotio introductory engagement." aria-label="Enlarge photograph: community engagement">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="A community moment during Savannah Women Tech's introductory engagement in Mogotio." aria-label="Enlarge photograph: community engagement">
                     <img src="{% static 'website/images/Savannah_NGN_Mogotio_03_web.jpg' %}" alt="Community member beside the Savannah Women Tech banner" loading="lazy">
                 </button>
                 <div class="gallery-caption"><strong>Community connection</strong><span>A moment from the introductory engagement.</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_04_web.jpg' %}" data-caption="Participants listening and sharing during the programme." aria-label="Enlarge photograph: participants">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="Participants listening and sharing during the Nurturing Generation Next programme." aria-label="Enlarge photograph: participants">
                     <img src="{% static 'website/images/Savannah_NGN_Mogotio_04_web.jpg' %}" alt="Facilitator and participant during the outdoor programme" loading="lazy">
                 </button>
                 <div class="gallery-caption"><strong>Shared learning</strong><span>Participants engaging in the session.</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_05_web.jpg' %}" data-caption="Community members gathered during the Mogotio engagement." aria-label="Enlarge photograph: community gathering">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="Parents, caregivers and community members gathered during the Mogotio engagement." aria-label="Enlarge photograph: community gathering">
                     <img src="{% static 'website/images/Savannah_NGN_Mogotio_05_web.jpg' %}" alt="Small group gathered during the community engagement" loading="lazy">
                 </button>
-                <div class="gallery-caption"><strong>Community gathering</strong><span>Parents, caregivers and community members coming together.</span></div>
+                <div class="gallery-caption"><strong>Community gathering</strong><span>Families and community members coming together.</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_06_web.jpg' %}" data-caption="Savannah Women Tech team and community participants." aria-label="Enlarge photograph: group photograph">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="Savannah Women Tech team members and community participants together in Mogotio." aria-label="Enlarge photograph: group photograph">
                     <img src="{% static 'website/images/Savannah_NGN_Mogotio_06_web.jpg' %}" alt="Savannah Women Tech team and community participants gathered by the event banner" loading="lazy">
                 </button>
                 <div class="gallery-caption"><strong>Building connections</strong><span>Savannah team members and community participants.</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_07_web.jpg' %}" data-caption="A wider view of the Mogotio community engagement." aria-label="Enlarge photograph: wider community view">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="A wider view of the Mogotio community engagement." aria-label="Enlarge photograph: wider community view">
                     <img src="{% static 'website/images/Savannah_NGN_Mogotio_07_web.jpg' %}" alt="Wide view of the outdoor community gathering" loading="lazy">
                 </button>
                 <div class="gallery-caption"><strong>Community participation</strong><span>A wider view of the gathering in Mogotio.</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_08_web.jpg' %}" data-caption="A participant beside the Savannah Women Tech banner." aria-label="Enlarge photograph: participant beside banner">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="A participant beside the Savannah Women Tech banner." aria-label="Enlarge photograph: participant beside banner">
                     <img src="{% static 'website/images/Savannah_NGN_Mogotio_08_web.jpg' %}" alt="Participant standing beside the Savannah Women Tech banner" loading="lazy">
                 </button>
                 <div class="gallery-caption"><strong>Introducing Savannah</strong><span>Sharing Savannah's presence with the community.</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_09_web.jpg' %}" data-caption="Maureen introducing Savannah Women Tech to members of the Mogotio community." aria-label="Enlarge photograph: Maureen introducing Savannah">
-                    <img src="{% static 'website/images/Savannah_NGN_Mogotio_09_web.jpg' %}" alt="Maureen introducing Savannah Women Tech to a group of community members" loading="lazy">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="Marion Keitany introducing Savannah Women Tech to members of the Mogotio community." aria-label="Enlarge photograph: Marion Keitany introducing Savannah">
+                    <img src="{% static 'website/images/Savannah_NGN_Mogotio_09_web.jpg' %}" alt="Marion Keitany introducing Savannah Women Tech to a group of community members" loading="lazy">
                 </button>
-                <div class="gallery-caption"><strong>Introducing Savannah Women Tech</strong><span>Maureen introducing the organisation to members of the Mogotio community.</span></div>
+                <div class="gallery-caption"><strong>Introducing Savannah Women Tech</strong><span>Marion Keitany introducing the organisation to the community.</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_10_web.jpg' %}" data-caption="Winnie facilitating discussion with participants." aria-label="Enlarge photograph: programme discussion">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="A facilitator addressing participants during the programme." aria-label="Enlarge photograph: programme discussion">
                     <img src="{% static 'website/images/Savannah_NGN_Mogotio_10_web.jpg' %}" alt="Facilitator addressing participants during the programme" loading="lazy">
                 </button>
                 <div class="gallery-caption"><strong>Programme discussion</strong><span>Participants listening and contributing to the conversation.</span></div>
             </article>
-            <article class="gallery-photo">
-                <button type="button" class="gallery-photo-open" data-full="{% static 'website/images/Savannah_NGN_Mogotio_11_web.jpg' %}" data-caption="Participants interacting during Nurturing Generation Next." aria-label="Enlarge photograph: participant interaction">
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="Participants interacting during Nurturing Generation Next." aria-label="Enlarge photograph: participant interaction">
                     <img src="{% static 'website/images/Savannah_NGN_Mogotio_11_web.jpg' %}" alt="Participants interacting during the Nurturing Generation Next programme" loading="lazy">
                 </button>
                 <div class="gallery-caption"><strong>Encouraging participation</strong><span>Conversation and interaction during the programme.</span></div>
             </article>
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="Agnes Chesumbai, Director of Operations at Savannah Women Tech, representing the organisation during the Mogotio community engagement." aria-label="Enlarge photograph: Agnes Chesumbai, Director of Operations">
+                    <img src="{% static 'website/images/Savannah_NGN_Mogotio_12_web.png' %}" alt="Agnes Chesumbai, Director of Operations at Savannah Women Tech, at the Mogotio community engagement" loading="lazy">
+                </button>
+                <div class="gallery-caption"><strong>Agnes Chesumbai</strong><span>Director of Operations, Savannah Women Tech.</span></div>
+            </article>
+            <article class="gallery-card">
+                <button type="button" class="gallery-open" data-caption="Marion Keitany introducing Savannah Women Tech to members of the Mogotio community." aria-label="Enlarge photograph: Marion Keitany">
+                    <img src="{% static 'website/images/Savannah_NGN_Mogotio_13_web.png' %}" alt="Marion Keitany during Savannah Women Tech's Mogotio community introduction" loading="lazy">
+                </button>
+                <div class="gallery-caption"><strong>Marion Keitany</strong><span>Introducing Savannah Women Tech to the Mogotio community.</span></div>
+            </article>
         </div>
-        <p class="gallery-note">Photographs are shared with care. Images featuring children should only be made publicly visible after the appropriate parent or guardian permissions and safeguarding checks have been confirmed.</p>
+
+        <p class="gallery-note">Photographs featuring children should only be made publicly visible after the appropriate parent or guardian permissions and safeguarding checks have been confirmed.</p>
     </div>
 </section>
 
 <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Enlarged event photograph" aria-hidden="true">
-    <button type="button" class="gallery-lightbox-close" aria-label="Close enlarged photograph">&times;</button>
+    <span class="gallery-lightbox-count" id="galleryLightboxCount" aria-live="polite"></span>
+    <button type="button" class="gallery-lightbox-control gallery-lightbox-close" aria-label="Close enlarged photograph">&times;</button>
+    <button type="button" class="gallery-lightbox-control gallery-lightbox-prev" aria-label="Previous photograph">&#8249;</button>
     <figure><img src="" alt="" id="galleryLightboxImage"><figcaption id="galleryLightboxCaption"></figcaption></figure>
+    <button type="button" class="gallery-lightbox-control gallery-lightbox-next" aria-label="Next photograph">&#8250;</button>
 </div>
 {% endblock %}
 
@@ -139,36 +172,58 @@
 document.addEventListener('DOMContentLoaded', function () {
     const lightbox = document.getElementById('galleryLightbox');
     if (!lightbox) return;
+
     const image = document.getElementById('galleryLightboxImage');
     const caption = document.getElementById('galleryLightboxCaption');
+    const count = document.getElementById('galleryLightboxCount');
     const closeButton = lightbox.querySelector('.gallery-lightbox-close');
+    const previousButton = lightbox.querySelector('.gallery-lightbox-prev');
+    const nextButton = lightbox.querySelector('.gallery-lightbox-next');
+    const photoButtons = Array.from(document.querySelectorAll('.gallery-open'));
+    let activeIndex = 0;
     let previousFocus = null;
+
+    function showPhoto(index) {
+        activeIndex = (index + photoButtons.length) % photoButtons.length;
+        const button = photoButtons[activeIndex];
+        const thumbnail = button.querySelector('img');
+        image.src = thumbnail.currentSrc || thumbnail.src;
+        image.alt = thumbnail.alt;
+        caption.textContent = button.dataset.caption || '';
+        count.textContent = (activeIndex + 1) + ' / ' + photoButtons.length;
+    }
+
+    function openLightbox(index) {
+        previousFocus = document.activeElement;
+        showPhoto(index);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+    }
 
     function closeLightbox() {
         lightbox.classList.remove('is-open');
         lightbox.setAttribute('aria-hidden', 'true');
-        image.src = '';
-        if (previousFocus) previousFocus.focus();
+        document.body.style.overflow = '';
+        image.removeAttribute('src');
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
     }
 
-    document.querySelectorAll('.gallery-photo-open').forEach(function (button) {
-        button.addEventListener('click', function () {
-            previousFocus = button;
-            image.src = button.dataset.full;
-            image.alt = button.querySelector('img').alt;
-            caption.textContent = button.dataset.caption;
-            lightbox.classList.add('is-open');
-            lightbox.setAttribute('aria-hidden', 'false');
-            closeButton.focus();
-        });
+    photoButtons.forEach(function (button, index) {
+        button.addEventListener('click', function () { openLightbox(index); });
     });
-
     closeButton.addEventListener('click', closeLightbox);
+    previousButton.addEventListener('click', function () { showPhoto(activeIndex - 1); });
+    nextButton.addEventListener('click', function () { showPhoto(activeIndex + 1); });
     lightbox.addEventListener('click', function (event) {
         if (event.target === lightbox) closeLightbox();
     });
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+        if (!lightbox.classList.contains('is-open')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') showPhoto(activeIndex - 1);
+        if (event.key === 'ArrowRight') showPhoto(activeIndex + 1);
     });
 });
 </script>
