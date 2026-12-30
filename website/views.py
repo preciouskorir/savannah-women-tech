@@ -1,8 +1,8 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render
 
-from .forms import MembershipApplicationForm, ProgrammeApplicationForm
-from .models import ProgrammeApplication
+from .forms import MembershipApplicationForm, ProgrammeApplicationForm, VolunteerApplicationForm
+from .models import ProgrammeApplication, VolunteerApplication
 
 
 def home(request):
@@ -34,7 +34,19 @@ def gallery(request):
 
 
 def volunteer(request):
-    return render(request, 'website/volunteer.html')
+    if request.method == "POST":
+        form = VolunteerApplicationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                "Thank you for offering your time and skills. Your volunteer application has been received and is awaiting review.",
+            )
+            return redirect("volunteer")
+    else:
+        form = VolunteerApplicationForm()
+
+    return render(request, "website/volunteer.html", {"form": form})
 
 
 def contact(request):
