@@ -25,6 +25,10 @@ def blog(request):
     return render(request, 'website/blog.html')
 
 
+def blog_women_ai(request):
+    return render(request, 'website/blog_women_ai.html')
+
+
 def gallery(request):
     return render(request, 'website/gallery.html')
 
