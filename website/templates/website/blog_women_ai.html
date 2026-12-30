@@ -1,0 +1,109 @@
+{% extends 'website/base.html' %}
+{% block title %}Women and AI: Shaping the Future of Technology{% endblock %}
+{% block meta_description %}Explore why women's participation in artificial intelligence matters, the opportunities AI creates, the challenges to address and practical ways to begin building AI skills.{% endblock %}
+{% block og_title %}Women and AI: Shaping the Future of Technology | Savannah Women Tech{% endblock %}
+{% block og_description %}Women should not only use AI. They should help shape it. Discover the opportunities, challenges and practical first steps.{% endblock %}
+
+{% block extra_css %}
+<style>
+.article-section { padding: 64px 24px 88px; background: var(--white); }
+.article-inner { max-width: 820px; margin: 0 auto; }
+.article-back { display: inline-block; color: var(--teal); font-weight: 600; margin-bottom: 28px; }
+.article-kicker { color: var(--teal); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.article-inner h1 { color: var(--navy); font-size: clamp(2rem, 5vw, 3.1rem); margin: 12px 0 18px; }
+.article-deck { color: var(--text-secondary); font-size: 1.15rem; line-height: 1.75; }
+.article-meta { color: var(--text-muted); font-size: .85rem; margin: 22px 0 30px; }
+.article-cover { min-height: 260px; border-radius: 18px; margin: 28px 0 38px; background: radial-gradient(circle at 75% 25%, rgba(212,160,23,.65), transparent 28%), linear-gradient(135deg, var(--teal), var(--navy)); display: flex; align-items: center; justify-content: center; padding: 28px; text-align: center; }
+.article-cover span { color: white; font-family: var(--font-heading); font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 800; max-width: 560px; }
+.article-body { color: var(--text-secondary); font-size: 1rem; line-height: 1.85; }
+.article-body h2 { color: var(--navy); font-size: 1.55rem; margin: 38px 0 14px; }
+.article-body h3 { color: var(--navy); font-size: 1.12rem; margin: 22px 0 8px; }
+.article-body p { margin: 0 0 18px; }
+.article-body ul { list-style: disc; padding-left: 24px; margin: 0 0 22px; }
+.article-body li { margin-bottom: 9px; }
+.article-callout { background: var(--sand); border-left: 4px solid var(--gold); padding: 20px 24px; border-radius: 0 12px 12px 0; margin: 28px 0; color: var(--navy); }
+.article-cta { margin-top: 44px; padding: 28px; background: var(--navy); border-radius: 16px; color: white; }
+.article-cta h2 { color: white; margin-top: 0; }
+.article-cta p { color: rgba(255,255,255,.78); }
+.article-cta a { display: inline-block; margin: 8px 12px 0 0; padding: 10px 16px; border-radius: 7px; background: var(--gold); color: var(--navy); font-weight: 700; }
+@media (max-width: 600px) { .article-section { padding: 44px 18px 64px; } .article-cover { min-height: 200px; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <span class="article-kicker">AI & Technology</span>
+        <h1>Women and AI: Shaping the Future of Technology</h1>
+        <p>Artificial intelligence is changing how we live and work. Women should not only use these tools — they should help shape the technology, decisions and opportunities that define the future.</p>
+    </div>
+</section>
+
+<section class="article-section">
+    <article class="article-inner">
+        <a class="article-back" href="{% url 'blog' %}">&larr; Back to Blog & Insights</a>
+        <div class="article-meta">Savannah Women Tech &nbsp;|&nbsp; 30 December 2026 &nbsp;|&nbsp; 6 min read</div>
+        <div class="article-cover" role="img" aria-label="Abstract illustration representing artificial intelligence and women's participation in technology">
+            <span>Women. Ideas. Artificial Intelligence. A Future We Shape Together.</span>
+        </div>
+
+        <div class="article-body">
+            <p>Artificial intelligence (AI) is becoming part of everyday life. It can help people organise information, translate languages, analyse data, develop ideas and complete tasks more efficiently. It is also influencing industries, public services and the way businesses operate.</p>
+            <p>As these technologies develop, it is important that women and girls are included in the conversations, skills development and decisions shaping them. At Savannah Women Tech, we believe women and young people should have the opportunity to move beyond simply using technology and take part in creating, guiding and benefiting from it.</p>
+
+            <h2>Understanding artificial intelligence</h2>
+            <p>Artificial intelligence refers to computer systems designed to perform tasks that typically require human-like capabilities, such as recognising patterns, understanding language, making predictions and generating content. AI is already present in tools many people use, including translation services, navigation, customer support, writing assistants and recommendation systems.</p>
+            <p>Used thoughtfully, AI can support learning, research, planning, communication and problem-solving. It does not replace the need for human judgement. People still need to check information, consider context and make responsible decisions about how AI is used.</p>
+
+            <h2>Why women's participation in AI matters</h2>
+            <h3>1. Building more inclusive technology</h3>
+            <p>Technology reflects the information, priorities and decisions involved in its development. When teams include people with different experiences and perspectives, they are better placed to identify gaps, question assumptions and consider who may be overlooked. Women's participation across AI research, product design, policy and leadership is therefore important.</p>
+            <h3>2. Responding to real community needs</h3>
+            <p>Women working in and with their communities understand challenges that technology could help address. AI-enabled tools may support areas such as agricultural information, accessible services, financial inclusion, language translation and health awareness. These applications should be developed with the people affected, with care for accuracy, privacy and safety.</p>
+            <h3>3. Expanding economic opportunities</h3>
+            <p>AI literacy can help people work more confidently with digital tools, improve productivity and explore new services or business ideas. For entrepreneurs and professionals, understanding AI can open pathways into emerging roles and help them adapt as workplaces change.</p>
+            <h3>4. Inspiring the next generation</h3>
+            <p>When girls see women building technology, leading teams and contributing ideas, they can more easily imagine themselves in those spaces. Access to practical experiences, positive role models and mentorship can help turn curiosity into confidence.</p>
+
+            <h2>Opportunities women can explore</h2>
+            <ul>
+                <li><strong>AI literacy:</strong> Learn what AI can and cannot do, where it is used and how to assess its outputs.</li>
+                <li><strong>Prompting and productivity:</strong> Practise giving clear instructions to AI tools to support research, planning, drafting and everyday tasks.</li>
+                <li><strong>Data literacy:</strong> Build confidence in understanding, organising and interpreting information, while recognising privacy and data-quality issues.</li>
+                <li><strong>Digital entrepreneurship:</strong> Explore how responsible AI tools can support customer research, content planning, service design and business operations.</li>
+                <li><strong>Technical pathways:</strong> For those who want to go further, explore programming, data science, machine learning and AI engineering.</li>
+            </ul>
+            <p>There is no single starting point. A learner can begin with basic digital skills and gradually build towards more specialised areas, depending on her interests and goals.</p>
+
+            <h2>Challenges we must address</h2>
+            <p>Opportunities are not equally accessible. Some women and girls face barriers such as limited access to suitable devices, reliable internet, practical training, mentorship and professional networks. Cost, location, language and confidence can also affect participation.</p>
+            <p>There are wider issues to understand too. AI systems can produce inaccurate information, reproduce bias or expose personal information if used carelessly. Responsible participation means asking who benefits, whose perspectives are missing, how information is handled and when human expertise is essential.</p>
+
+            <h2>Practical ways to prepare for an AI-powered future</h2>
+            <ul>
+                <li>Start with the basics: build confidence using digital devices, online tools and reliable information sources.</li>
+                <li>Experiment with accessible AI tools for a real task, then check the results against trustworthy sources.</li>
+                <li>Protect personal, confidential and sensitive information; do not enter it into tools unless you understand how it will be handled.</li>
+                <li>Keep developing communication, creativity, critical thinking and problem-solving alongside technical skills.</li>
+                <li>Connect with learning communities, mentors and opportunities to practise with others.</li>
+            </ul>
+            <div class="article-callout"><strong>Remember:</strong> AI can assist with tasks, but people remain responsible for the decisions they make with it. Curiosity, critical thinking and ethical judgement matter as much as technical knowledge.</div>
+
+            <h2>How Savannah Women Tech is contributing</h2>
+            <p>Savannah Women Tech is committed to creating opportunities for women and young people to develop digital skills, build AI literacy, access mentorship, strengthen leadership and explore entrepreneurship. We want people from different backgrounds and communities to have the confidence and support to participate in the digital future.</p>
+            <p>Through practical initiatives, partnerships and community engagement, we aim to help bridge barriers to technology access and opportunity in the United Kingdom, Kenya and beyond.</p>
+
+            <h2>The future of AI needs women's voices</h2>
+            <p>The future of artificial intelligence is not shaped by technology alone. It is shaped by people — their ideas, values, questions and decisions. Women belong in that future as learners, users, developers, entrepreneurs, researchers and leaders.</p>
+            <p>The question is not whether women belong in the future of AI. They do. The question is how many opportunities we can create to help them shape it.</p>
+        </div>
+
+        <div class="article-cta">
+            <h2>Be part of the conversation</h2>
+            <p>Explore Savannah Women Tech's initiatives and discover ways to learn, collaborate, volunteer or partner with us.</p>
+            <a href="{% url 'programs' %}">Explore our programmes</a>
+            <a href="{% url 'contact' %}">Get in touch</a>
+        </div>
+    </article>
+</section>
+{% endblock %}
