@@ -1,80 +1,34 @@
 {% extends 'website/base.html' %}
-{% load static %}
-
-{% block title %}Blog{% endblock %}
+{% block title %}Blog & Insights{% endblock %}
+{% block meta_description %}Explore Savannah Women Tech insights on artificial intelligence, digital skills, entrepreneurship, leadership and inclusive technology.{% endblock %}
 
 {% block content %}
 <section class="page-hero">
     <div class="page-hero-inner">
         <h1>Blog & <span class="highlight">Insights</span></h1>
-        <p>Articles, success stories, tech tips, and thought leadership from our community.</p>
+        <p>Ideas, practical guidance and community stories shaping a more inclusive digital future.</p>
     </div>
 </section>
 
 <section class="blog-section fade-in">
     <div class="blog-inner">
+        <p class="blog-intro">Explore insights on technology, artificial intelligence, digital skills, entrepreneurship, leadership and economic empowerment. We share useful knowledge, emerging opportunities and updates from Savannah Women Tech's work with women and young people in the United Kingdom, Kenya and beyond.</p>
         <div class="blog-grid">
             <article class="blog-card blog-card-featured">
-                <div class="blog-card-img" style="background: linear-gradient(135deg, var(--teal), var(--navy));"></div>
+                <div class="blog-card-img blog-ai-image" role="img" aria-label="Abstract illustration representing artificial intelligence and technology"></div>
                 <div class="blog-card-content">
                     <span class="blog-category">AI & Technology</span>
-                    <h2>How Women Are Leading the AI Revolution</h2>
-                    <p>Across the world, women are building AI solutions that respond to real community needs. Explore how their ideas and work are helping shape the future of technology.</p>
+                    <h2><a href="{% url 'blog_women_ai' %}">Women and AI: Shaping the Future of Technology</a></h2>
+                    <p>Discover why women's participation in artificial intelligence matters, the opportunities AI creates and how to begin building practical skills.</p>
                     <div class="blog-meta">
-                        <span>June 25, 2026</span>
-                        <span>5 min read</span>
-                    </div>
-                </div>
-            </article>
-            <article class="blog-card">
-                <div class="blog-card-img" style="background: linear-gradient(135deg, var(--gold), #c05621);"></div>
-                <div class="blog-card-content">
-                    <span class="blog-category">Success Story</span>
-                    <h3>From Teacher to ML Engineer: Fatima's Journey</h3>
-                    <p>How one woman's career pivot through our AI program led to a role at a leading fintech company.</p>
-                    <div class="blog-meta">
-                        <span>June 18, 2026</span>
-                        <span>4 min read</span>
-                    </div>
-                </div>
-            </article>
-            <article class="blog-card">
-                <div class="blog-card-img" style="background: linear-gradient(135deg, #6b21a8, var(--navy));"></div>
-                <div class="blog-card-content">
-                    <span class="blog-category">Digital Skills</span>
-                    <h3>5 In-Demand Tech Skills for 2026 and Beyond</h3>
-                    <p>The tech landscape is shifting fast. Here are the skills that employers are actively seeking right now.</p>
-                    <div class="blog-meta">
-                        <span>June 12, 2026</span>
-                        <span>3 min read</span>
-                    </div>
-                </div>
-            </article>
-            <article class="blog-card">
-                <div class="blog-card-img" style="background: linear-gradient(135deg, #228b22, var(--teal));"></div>
-                <div class="blog-card-content">
-                    <span class="blog-category">Entrepreneurship</span>
-                    <h3>Building a Startup While Working Full-Time</h3>
-                    <p>Practical advice from three graduates who launched successful businesses while maintaining their day jobs.</p>
-                    <div class="blog-meta">
-                        <span>June 5, 2026</span>
+                        <span>30 December 2026</span>
                         <span>6 min read</span>
                     </div>
-                </div>
-            </article>
-            <article class="blog-card">
-                <div class="blog-card-img" style="background: linear-gradient(135deg, #a83278, var(--gold));"></div>
-                <div class="blog-card-content">
-                    <span class="blog-category">Leadership</span>
-                    <h3>The Mentorship Gap: Why Women Need Sponsors, Not Just Mentors</h3>
-                    <p>Understanding the difference between mentorship and sponsorship, and why both matter for career growth.</p>
-                    <div class="blog-meta">
-                        <span>May 28, 2026</span>
-                        <span>4 min read</span>
-                    </div>
+                    <a class="blog-read-link" href="{% url 'blog_women_ai' %}">Read article <span aria-hidden="true">&rarr;</span></a>
                 </div>
             </article>
         </div>
+        <p class="blog-note">More practical guides, programme updates and community stories will be added as they are prepared and verified.</p>
     </div>
 </section>
 {% endblock %}
