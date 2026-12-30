@@ -11,19 +11,20 @@ class StaticViewSitemap(Sitemap):
     priority = 0.7
     protocol = "https"
 
-    items = (
-        "home",
-        "about",
-        "programs",
-        "programme_application",
-        "events",
-        "blog",
-        "gallery",
-        "volunteer",
-        "contact",
-        "donate",
-        "membership",
-    )
+    def items(self):
+        return (
+            "home",
+            "about",
+            "programs",
+            "programme_application",
+            "events",
+            "blog",
+            "gallery",
+            "volunteer",
+            "contact",
+            "donate",
+            "membership",
+        )
 
     def location(self, item):
         return reverse(item)
