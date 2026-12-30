@@ -18,7 +18,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def _env_bool(name: str, default: bool = False) -> bool:
-    """Read a boolean from the environment ('1', 'true', 'yes', 'on' are true)."""
+    """Read a boolean from the environment ('1', 'true', 'yes', 'on' are true."""
     return os.environ.get(name, str(default)).lower() in ('1', 'true', 'yes', 'on')
 
 
@@ -105,6 +105,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps',
     'website'
 ]
 
@@ -136,6 +137,7 @@ TEMPLATES = [
         },
     },
 ]
+
 
 WSGI_APPLICATION = 'savannah.wsgi.application'
 
