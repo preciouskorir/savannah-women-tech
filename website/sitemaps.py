@@ -19,6 +19,7 @@ class StaticViewSitemap(Sitemap):
             "programme_application",
             "events",
             "blog",
+            "blog_women_ai",
             "gallery",
             "volunteer",
             "contact",
