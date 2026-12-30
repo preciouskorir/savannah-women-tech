@@ -48,10 +48,18 @@ DEFAULT_ALLOWED_HOSTS = (
     'localhost,127.0.0.1,[::1],'
     'savanahwomentech-hdckh8a6fhhbbraz.azurewebsites.net,'
     'savanahwomentech.azurewebsites.net,'
-    'savannah-women-tech.onrender.com'
+    'savannah-women-tech.onrender.com,'
+    'www.savannahwomentech.org,'
+    'savannahwomentech.org'
 )
 
 ALLOWED_HOSTS = _env_list('DJANGO_ALLOWED_HOSTS', DEFAULT_ALLOWED_HOSTS)
+# Always allow the organisation's verified custom domains, even when
+# DJANGO_ALLOWED_HOSTS is explicitly set in the deployment environment.
+for custom_host in ('www.savannahwomentech.org', 'savannahwomentech.org'):
+    if custom_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(custom_host)
+
 if WEBSITE_HOSTNAME and WEBSITE_HOSTNAME not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(WEBSITE_HOSTNAME)
 
@@ -61,6 +69,8 @@ CSRF_TRUSTED_ORIGINS += [
     'https://savanahwomentech-hdckh8a6fhhbbraz.azurewebsites.net',
     'https://savanahwomentech.azurewebsites.net',
     'https://savannah-women-tech.onrender.com',
+    'https://www.savannahwomentech.org',
+    'https://savannahwomentech.org',
 ]
 
 if WEBSITE_HOSTNAME:
