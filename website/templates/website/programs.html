@@ -1,180 +1,188 @@
 {% extends 'website/base.html' %}
 {% load static %}
 
-{% block title %}Programs{% endblock %}
+{% block title %}Our Programmes | Savannah Women Tech{% endblock %}
 
 {% block content %}
 <section class="page-hero">
     <div class="page-hero-inner">
-        <h1>Our <span class="highlight">Programs</span></h1>
-        <p>Comprehensive pathways designed to build skills, confidence, and careers in technology in the United Kingdom, Kenya, and beyond.</p>
+        <h1>Our <span class="highlight">Programmes</span></h1>
+        <p>Creating opportunities through technology, skills, entrepreneurship and economic empowerment in the United Kingdom, Kenya and beyond.</p>
     </div>
 </section>
 
 <section class="programs-overview fade-in">
     <div class="programs-overview-inner">
         <div class="programs-intro">
-            <h2>Transforming Lives Through Digital Skills & Technology</h2>
-            <p>Each of our programs is carefully designed to meet women and young people where they are, providing clear pathways from foundational skills to advanced expertise, leadership, and entrepreneurship.</p>
+            <h2>Building Skills, Confidence and Opportunity</h2>
+            <p>Savannah Women Tech develops practical initiatives that help women and young people build digital skills, explore technology, strengthen their economic independence and become leaders in their communities.</p>
+            <p>Some initiatives are already underway, others are being prepared or developed, and further opportunities will grow through partnerships, funding and community collaboration. We publish confirmed schedules and application details as each opportunity becomes available.</p>
         </div>
     </div>
 </section>
 
-<section class="program-detail fade-in" id="digital-skills">
+<section class="program-detail fade-in" id="current-initiatives">
+    <div class="program-detail-inner">
+        <div class="program-detail-header">
+            <div class="program-detail-icon" style="background: var(--teal);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div>
+                <h2>Community Engagement and Digital Confidence</h2>
+                <p class="program-detail-tagline">Connecting with communities and encouraging new possibilities</p>
+                <p><span class="meta-value" style="display:inline-block;padding:5px 10px;border-radius:20px;background:#e6f4ed;color:#17633b;font-weight:600;">Active community engagement</span></p>
+            </div>
+        </div>
+        <div class="program-detail-grid">
+            <div class="program-detail-content">
+                <p>We believe meaningful change begins within communities. Through community engagement, awareness activities and partnerships, we listen to local needs, introduce opportunities and encourage women, girls and young people to explore their potential.</p>
+                <h4>Community initiatives</h4>
+                <ul class="program-list">
+                    <li><strong>Nurturing Generation Next – Mogotio, Kenya:</strong> In December 2026, Savannah engaged parents, caregivers and young people in an introductory community initiative encouraging girls to explore their potential and future opportunities.</li>
+                    <li><strong>Digital Confidence Programme – Liverpool, United Kingdom:</strong> Savannah is preparing this programme with Kuumba Imani Millennium Centre. Planned sessions will help participants build confidence using digital tools and accessing online opportunities.</li>
+                </ul>
+                <p>Further community activities will be shared as dates, partners and delivery arrangements are confirmed.</p>
+            </div>
+            <div class="program-detail-sidebar">
+                <div class="program-outcomes">
+                    <h4>Our approach</h4>
+                    <p>We work with communities and local partners to make digital opportunities more accessible, relevant and welcoming.</p>
+                </div>
+                <a href="{% url 'contact' %}" class="btn btn-primary" style="width:100%;justify-content:center;">Contact Our Team</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="program-detail program-detail-alt fade-in" id="digital-skills">
     <div class="program-detail-inner">
         <div class="program-detail-header">
             <div class="program-detail-icon" style="background: var(--teal);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
             <div>
-                <h2>Digital Skills Academy</h2>
-                <p class="program-detail-tagline">From beginner to job-ready in 12 weeks</p>
+                <h2>Digital Skills and Technology</h2>
+                <p class="program-detail-tagline">Building confidence and practical digital capabilities</p>
+                <p><span class="meta-value" style="display:inline-block;padding:5px 10px;border-radius:20px;background:#e8f1f8;color:#245579;font-weight:600;">In development</span></p>
             </div>
         </div>
         <div class="program-detail-grid">
             <div class="program-detail-content">
-                <p>Our flagship program provides intensive, hands-on training in the most in-demand technology skills. Whether you're starting from scratch or looking to upskill, our bootcamps take you from fundamentals to building real-world projects.</p>
-                <h4>What You'll Learn</h4>
+                <p>We are developing learning pathways that make technology more accessible and help participants build practical digital skills. These pathways are intended to support progression from foundational digital confidence towards further learning, professional opportunities and entrepreneurship.</p>
+                <h4>Areas of focus</h4>
                 <ul class="program-list">
-                    <li>Full-stack web development (HTML, CSS, JavaScript, Python, Django)</li>
-                    <li>Mobile app development (React Native, Flutter)</li>
-                    <li>UI/UX design and product thinking</li>
-                    <li>Cloud computing (AWS, Google Cloud)</li>
-                    <li>Database design and management</li>
+                    <li>Digital literacy, computer skills and online safety</li>
+                    <li>Web and software development</li>
+                    <li>Mobile application development</li>
+                    <li>UI/UX design and digital creativity</li>
+                    <li>Cloud computing and databases</li>
                     <li>Version control and collaborative development</li>
                 </ul>
-                <h4>Program Details</h4>
-                <div class="program-meta">
-                    <div class="program-meta-item"><span class="meta-label">Duration</span><span class="meta-value">12 - 24 weeks</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Format</span><span class="meta-value">Hybrid (Online + In-person)</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Level</span><span class="meta-value">Beginner to Advanced</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Certificate</span><span class="meta-value">Yes, upon completion</span></div>
-                </div>
             </div>
             <div class="program-detail-sidebar">
                 <div class="program-outcomes">
-                    <h4>What You Can Work Towards</h4>
-                    <p>Build practical skills, confidence, and connections through learning activities, guided support, and opportunities to apply what you learn. Programme delivery and participant outcomes will be reported as verified information becomes available.</p>
+                    <h4>What participants can work towards</h4>
+                    <p>Greater confidence using technology, practical skills and a clearer understanding of further learning and career pathways.</p>
                 </div>
-                <a href="{% url 'programme_application' %}?programme=digital_skills" class="btn btn-primary" style="width: 100%; justify-content: center;">Apply Now</a>
+                <a href="{% url 'contact' %}" class="btn btn-primary" style="width:100%;justify-content:center;">Express Your Interest</a>
             </div>
         </div>
     </div>
 </section>
 
-<section class="program-detail program-detail-alt fade-in" id="ai-training">
+<section class="program-detail fade-in" id="ai-training">
     <div class="program-detail-inner">
         <div class="program-detail-header">
             <div class="program-detail-icon" style="background: var(--gold);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B263B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
             <div>
-                <h2>AI & Machine Learning</h2>
-                <p class="program-detail-tagline">Master the technology shaping the future</p>
+                <h2>Artificial Intelligence and Emerging Technologies</h2>
+                <p class="program-detail-tagline">Making emerging technology understandable and accessible</p>
+                <p><span class="meta-value" style="display:inline-block;padding:5px 10px;border-radius:20px;background:#e8f1f8;color:#245579;font-weight:600;">In development</span></p>
             </div>
         </div>
         <div class="program-detail-grid">
             <div class="program-detail-content">
-                <p>Our AI program demystifies artificial intelligence and equips women with practical skills to build, deploy, and lead AI initiatives. From data science fundamentals to advanced machine learning, you'll work on practical projects addressing challenges in communities around the world.</p>
-                <h4>What You'll Learn</h4>
+                <p>We want women and young people to participate in the opportunities created by emerging technologies. Our planned activities will introduce artificial intelligence and explore how it can be used responsibly in everyday life, work and communities.</p>
+                <h4>Areas of focus</h4>
                 <ul class="program-list">
-                    <li>Python for data science and machine learning</li>
-                    <li>Natural Language Processing (NLP) and computer vision</li>
-                    <li>Prompt engineering and generative AI tools</li>
-                    <li>Responsible AI and ethics in technology</li>
-                    <li>AI product development and deployment</li>
-                    <li>Data analysis, visualization, and storytelling</li>
+                    <li>Introduction to artificial intelligence and AI literacy</li>
+                    <li>Responsible use of AI tools and technologies</li>
+                    <li>Introduction to Python and data science concepts</li>
+                    <li>Understanding machine learning</li>
+                    <li>Exploring practical applications of AI</li>
+                    <li>Digital innovation and problem-solving</li>
                 </ul>
-                <h4>Program Details</h4>
-                <div class="program-meta">
-                    <div class="program-meta-item"><span class="meta-label">Duration</span><span class="meta-value">16 weeks</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Format</span><span class="meta-value">Online with live sessions</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Level</span><span class="meta-value">Intermediate</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Prerequisites</span><span class="meta-value">Basic Python knowledge</span></div>
-                </div>
             </div>
             <div class="program-detail-sidebar">
                 <div class="program-outcomes">
-                    <h4>What You Can Work Towards</h4>
-                    <p>Build practical skills, confidence, and connections through learning activities, guided support, and opportunities to apply what you learn. Programme delivery and participant outcomes will be reported as verified information becomes available.</p>
+                    <h4>What participants can work towards</h4>
+                    <p>Confidence to understand, question and explore emerging technologies, together with awareness of responsible use and possible career pathways.</p>
                 </div>
-                <a href="{% url 'programme_application' %}?programme=ai_ml" class="btn btn-primary" style="width: 100%; justify-content: center;">Apply Now</a>
+                <a href="{% url 'contact' %}" class="btn btn-primary" style="width:100%;justify-content:center;">Express Your Interest</a>
             </div>
         </div>
     </div>
 </section>
 
-<section class="program-detail fade-in" id="leadership">
+<section class="program-detail program-detail-alt fade-in" id="leadership">
     <div class="program-detail-inner">
         <div class="program-detail-header">
             <div class="program-detail-icon" style="background: var(--navy);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <div>
-                <h2>Leadership & Mentorship</h2>
-                <p class="program-detail-tagline">Supporting the next generation of women leaders</p>
+                <h2>Leadership, Mentorship and Career Development</h2>
+                <p class="program-detail-tagline">Supporting confidence, growth and meaningful connections</p>
+                <p><span class="meta-value" style="display:inline-block;padding:5px 10px;border-radius:20px;background:#e8f1f8;color:#245579;font-weight:600;">In development</span></p>
             </div>
         </div>
         <div class="program-detail-grid">
             <div class="program-detail-content">
-                <p>Our leadership program pairs emerging women leaders with experienced executives, providing structured mentorship, coaching, and development opportunities that accelerate career growth and build lasting professional networks.</p>
-                <h4>What You'll Gain</h4>
+                <p>We believe access to opportunities should be accompanied by guidance, confidence and supportive networks. We are developing activities that encourage women and young people to recognise their strengths, build leadership skills and explore career pathways.</p>
+                <h4>Areas of focus</h4>
                 <ul class="program-list">
-                    <li>One-on-one mentorship with industry leaders and executives</li>
-                    <li>Executive presence and public speaking training</li>
-                    <li>Strategic thinking and decision-making frameworks</li>
-                    <li>Networking with peers across countries and communities</li>
-                    <li>Personal branding and career positioning</li>
-                    <li>Board readiness and corporate governance training</li>
+                    <li>Leadership and personal development</li>
+                    <li>Mentorship and peer learning</li>
+                    <li>Career guidance and professional development</li>
+                    <li>Communication, presentation and public speaking</li>
+                    <li>Networking and professional connections</li>
+                    <li>Exposure to women working in technology and other industries</li>
                 </ul>
-                <h4>Program Details</h4>
-                <div class="program-meta">
-                    <div class="program-meta-item"><span class="meta-label">Duration</span><span class="meta-value">6 months</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Format</span><span class="meta-value">Hybrid with retreats</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Cohort Size</span><span class="meta-value">30 women per cohort</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Selection</span><span class="meta-value">Application-based</span></div>
-                </div>
             </div>
             <div class="program-detail-sidebar">
                 <div class="program-outcomes">
-                    <h4>What You Can Work Towards</h4>
-                    <p>Build practical skills, confidence, and connections through learning activities, guided support, and opportunities to apply what you learn. Programme delivery and participant outcomes will be reported as verified information becomes available.</p>
+                    <h4>What participants can work towards</h4>
+                    <p>Stronger confidence, supportive relationships, clearer goals and the skills to pursue leadership and career opportunities.</p>
                 </div>
-                <a href="{% url 'programme_application' %}?programme=leadership" class="btn btn-primary" style="width: 100%; justify-content: center;">Apply Now</a>
+                <a href="{% url 'contact' %}" class="btn btn-primary" style="width:100%;justify-content:center;">Get in Touch</a>
             </div>
         </div>
     </div>
 </section>
 
-<section class="program-detail program-detail-alt fade-in" id="entrepreneurship">
+<section class="program-detail fade-in" id="entrepreneurship">
     <div class="program-detail-inner">
         <div class="program-detail-header">
-            <div class="program-detail-icon" style="background: #a83278;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+            <div class="program-detail-icon" style="background:#a83278;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
             <div>
-                <h2>Entrepreneurship Hub</h2>
-                <p class="program-detail-tagline">Turn your idea into a thriving business</p>
+                <h2>Entrepreneurship and Economic Empowerment</h2>
+                <p class="program-detail-tagline">Exploring pathways to financial independence and innovation</p>
+                <p><span class="meta-value" style="display:inline-block;padding:5px 10px;border-radius:20px;background:#e8f1f8;color:#245579;font-weight:600;">In development</span></p>
             </div>
         </div>
         <div class="program-detail-grid">
             <div class="program-detail-content">
-                <p>Our entrepreneurship program supports women at every stage of their business journey. From ideation to scaling, we provide the knowledge, tools, networks, and funding access needed to build sustainable, impactful businesses in the UK, Kenya, and beyond.</p>
-                <h4>What You'll Learn</h4>
+                <p>We see technology, financial knowledge and entrepreneurship as important tools for economic empowerment. We are developing activities to help women and young people explore business ideas, strengthen financial confidence and use digital tools to create opportunities.</p>
+                <h4>Areas of focus</h4>
                 <ul class="program-list">
-                    <li>Business model development and validation</li>
-                    <li>Financial planning, budgeting, and investor readiness</li>
-                    <li>Pitch coaching and storytelling for fundraising</li>
-                    <li>Digital marketing and customer acquisition</li>
-                    <li>Legal structures and regulatory compliance</li>
-                    <li>Access to angel investors and venture capital networks</li>
+                    <li>Entrepreneurship and business idea development</li>
+                    <li>Business planning and digital entrepreneurship</li>
+                    <li>Financial literacy, budgeting and money management</li>
+                    <li>Digital tools for small businesses</li>
+                    <li>Business mentorship and networking</li>
+                    <li>Exploring access to enterprise support and funding opportunities</li>
                 </ul>
-                <h4>Program Details</h4>
-                <div class="program-meta">
-                    <div class="program-meta-item"><span class="meta-label">Duration</span><span class="meta-value">6 months incubation</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Format</span><span class="meta-value">In-person + Online</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Funding</span><span class="meta-value">Seed grants available</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Demo Day</span><span class="meta-value">Pitch to investors</span></div>
-                </div>
             </div>
             <div class="program-detail-sidebar">
                 <div class="program-outcomes">
-                    <h4>What You Can Work Towards</h4>
-                    <p>Build practical skills, confidence, and connections through learning activities, guided support, and opportunities to apply what you learn. Programme delivery and participant outcomes will be reported as verified information becomes available.</p>
+                    <h4>What participants can work towards</h4>
+                    <p>Greater financial confidence, practical business knowledge and the ability to explore sustainable enterprise opportunities.</p>
                 </div>
-                <a href="{% url 'programme_application' %}?programme=entrepreneurship" class="btn btn-primary" style="width: 100%; justify-content: center;">Apply Now</a>
+                <a href="{% url 'contact' %}" class="btn btn-primary" style="width:100%;justify-content:center;">Explore Partnership</a>
             </div>
         </div>
     </div>
@@ -183,131 +191,90 @@
 <section class="program-detail program-detail-alt fade-in" id="scholarships">
     <div class="program-detail-inner">
         <div class="program-detail-header">
-            <div class="program-detail-icon" style="background: #c05621;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <div class="program-detail-icon" style="background:#c05621;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
             <div>
-                <h2>Scholarships & Grants</h2>
-                <p class="program-detail-tagline">Removing financial barriers to digital skills development</p>
+                <h2>Scholarships, Access and Digital Inclusion</h2>
+                <p class="program-detail-tagline">Working towards fewer barriers to opportunity</p>
+                <p><span class="meta-value" style="display:inline-block;padding:5px 10px;border-radius:20px;background:#f2edf8;color:#63418a;font-weight:600;">Future opportunities</span></p>
             </div>
         </div>
         <div class="program-detail-grid">
             <div class="program-detail-content">
-                <p>We believe financial constraints should never prevent talented women from accessing digital skills and technology opportunities. Our scholarship and grants programme provides full and partial funding for women pursuing STEM pathways, certifications, and advanced training.</p>
-                <h4>What's Available</h4>
+                <p>We recognise that financial and technological barriers can prevent talented individuals from accessing opportunities. As our organisation grows and funding becomes available, we aim to work with partners to expand access and support.</p>
+                <h4>Opportunities we aim to explore</h4>
                 <ul class="program-list">
-                    <li>Full scholarships for our Digital Skills and AI bootcamps</li>
-                    <li>Partial tuition support for university STEM programs</li>
-                    <li>Certification exam funding (AWS, Google, Microsoft)</li>
-                    <li>Conference and summit attendance grants</li>
-                    <li>Equipment and internet access support</li>
-                    <li>Living stipends for full-time program participants</li>
+                    <li>Scholarships and learning support</li>
+                    <li>Access to digital devices and internet connectivity</li>
+                    <li>Support towards professional certifications</li>
+                    <li>Opportunities to participate in technology events</li>
+                    <li>Digital inclusion initiatives for underserved communities</li>
+                    <li>Partnerships that expand access to skills and technology</li>
                 </ul>
-                <h4>Eligibility</h4>
-                <div class="program-meta">
-                    <div class="program-meta-item"><span class="meta-label">Who</span><span class="meta-value">Women aged 18–35 in the UK, Kenya, and other programme locations</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Selection</span><span class="meta-value">Merit + need based</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Cycles</span><span class="meta-value">Quarterly applications</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Coverage</span><span class="meta-value">50% to 100% funding</span></div>
-                </div>
+                <p>Specific opportunities will be announced when funding, eligibility criteria and application arrangements are confirmed.</p>
             </div>
             <div class="program-detail-sidebar">
                 <div class="program-outcomes">
-                    <h4>What You Can Work Towards</h4>
-                    <p>Build practical skills, confidence, and connections through learning activities, guided support, and opportunities to apply what you learn. Programme delivery and participant outcomes will be reported as verified information becomes available.</p>
+                    <h4>Growing through collaboration</h4>
+                    <p>Support from donors, institutions and partners can help us turn these ambitions into accessible opportunities.</p>
                 </div>
-                <a href="{% url 'programme_application' %}?programme=scholarships" class="btn btn-primary" style="width: 100%; justify-content: center;">Apply for Scholarship</a>
+                <a href="{% url 'contact' %}" class="btn btn-primary" style="width:100%;justify-content:center;">Support Our Work</a>
             </div>
         </div>
     </div>
 </section>
 
-<section class="program-detail fade-in" id="mentorship">
+<section class="program-detail fade-in" id="community-outreach">
     <div class="program-detail-inner">
         <div class="program-detail-header">
-            <div class="program-detail-icon" style="background: #6b21a8;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="program-detail-icon" style="background:#0e7490;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
             <div>
-                <h2>Mentorship Network</h2>
-                <p class="program-detail-tagline">Guided growth through meaningful connections</p>
+                <h2>Community Outreach and Digital Inclusion</h2>
+                <p class="program-detail-tagline">Bringing awareness and opportunities closer to communities</p>
+                <p><span class="meta-value" style="display:inline-block;padding:5px 10px;border-radius:20px;background:#e8f1f8;color:#245579;font-weight:600;">Developing through partnerships</span></p>
             </div>
         </div>
         <div class="program-detail-grid">
             <div class="program-detail-content">
-                <p>Our dedicated mentorship network connects women at all career stages with experienced professionals who provide guidance, accountability, and support. Beyond one-on-one pairing, the network offers group sessions, peer circles, and community events.</p>
-                <h4>How It Works</h4>
+                <p>We aim to work alongside community organisations, schools and local leaders to reach women and young people who may have limited access to technology and digital opportunities.</p>
+                <h4>Areas we aim to develop</h4>
                 <ul class="program-list">
-                    <li>Personalized matching based on goals, industry, and experience</li>
-                    <li>Monthly one-on-one sessions with your mentor</li>
-                    <li>Peer learning circles with 8-10 women at similar stages</li>
-                    <li>Quarterly networking events and fireside chats</li>
-                    <li>Career planning tools and goal-tracking support</li>
-                    <li>Access to our private community and job board</li>
+                    <li>Introductory digital skills and confidence activities</li>
+                    <li>Engagement with parents, caregivers and community leaders</li>
+                    <li>Digital awareness and responsible technology use</li>
+                    <li>Mentorship and encouragement for girls interested in technology</li>
+                    <li>Collaboration with schools and community organisations</li>
+                    <li>Exploring community-based technology access initiatives</li>
                 </ul>
-                <h4>Program Details</h4>
-                <div class="program-meta">
-                    <div class="program-meta-item"><span class="meta-label">Duration</span><span class="meta-value">Ongoing (6-month cycles)</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Format</span><span class="meta-value">Virtual + In-person</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Cost</span><span class="meta-value">Free for mentees</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Matching</span><span class="meta-value">Within 2 weeks</span></div>
-                </div>
             </div>
             <div class="program-detail-sidebar">
                 <div class="program-outcomes">
-                    <h4>What You Can Work Towards</h4>
-                    <p>Build practical skills, confidence, and connections through learning activities, guided support, and opportunities to apply what you learn. Programme delivery and participant outcomes will be reported as verified information becomes available.</p>
+                    <h4>Our commitment</h4>
+                    <p>We want opportunities to reach people regardless of their background or location. Activities will be shaped with communities and delivered as resources and partnerships allow.</p>
                 </div>
-                <a href="{% url 'programme_application' %}?programme=mentorship" class="btn btn-primary" style="width: 100%; justify-content: center;">Find a Mentor</a>
+                <a href="{% url 'contact' %}" class="btn btn-primary" style="width:100%;justify-content:center;">Partner With Us</a>
             </div>
         </div>
     </div>
 </section>
 
-<section class="program-detail program-detail-alt fade-in" id="community">
-    <div class="program-detail-inner">
-        <div class="program-detail-header">
-            <div class="program-detail-icon" style="background: #0e7490;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-            <div>
-                <h2>Community Outreach</h2>
-                <p class="program-detail-tagline">Bringing digital skills opportunities to underserved communities</p>
-            </div>
-        </div>
-        <div class="program-detail-grid">
-            <div class="program-detail-content">
-                <p>We take our programmes directly to communities that lack access to digital skills and technology opportunities. Through mobile labs, school partnerships, and community centres, we reach women and girls in rural and underserved areas, ensuring no one is left behind in the digital revolution.</p>
-                <h4>Our Approach</h4>
-                <ul class="program-list">
-                    <li>Mobile computer labs visiting rural schools and communities</li>
-                    <li>Digital literacy workshops for women in informal settlements</li>
-                    <li>Partnerships with secondary schools for girls in STEM</li>
-                    <li>Community centre tech hubs with free internet access</li>
-                    <li>Parent and teacher digital awareness sessions</li>
-                    <li>Local language content and culturally relevant curriculum</li>
-                </ul>
-                <h4>Program Details</h4>
-                <div class="program-meta">
-                    <div class="program-meta-item"><span class="meta-label">Reach</span><span class="meta-value">Rural and peri-urban areas</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Age Group</span><span class="meta-value">Girls 13+ and women</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Cost</span><span class="meta-value">Completely free</span></div>
-                    <div class="program-meta-item"><span class="meta-label">Languages</span><span class="meta-value">English, Swahili, local</span></div>
-                </div>
-            </div>
-            <div class="program-detail-sidebar">
-                <div class="program-outcomes">
-                    <h4>What You Can Work Towards</h4>
-                    <p>Build practical skills, confidence, and connections through learning activities, guided support, and opportunities to apply what you learn. Programme delivery and participant outcomes will be reported as verified information becomes available.</p>
-                </div>
-                <a href="{% url 'contact' %}" class="btn btn-primary" style="width: 100%; justify-content: center;">Partner With Us</a>
-            </div>
+<section class="programs-overview fade-in">
+    <div class="programs-overview-inner">
+        <div class="programs-intro">
+            <h2>Growing Through Partnerships</h2>
+            <p>We welcome collaboration with schools, technology companies, community organisations, employers, foundations, donors, mentors and volunteers. Together, we can expand access to technology, develop practical opportunities and support women and young people to thrive.</p>
         </div>
     </div>
 </section>
 
 <section class="cta fade-in">
     <div class="cta-inner">
-        <h2>Ready to Start Your Journey?</h2>
-        <p>No matter where you are in your tech journey, we have a program that fits. Contact our team to learn about current programme opportunities and upcoming application windows.</p>
+        <h2>Be Part of the Journey</h2>
+        <p>Whether you are interested in participating, volunteering, mentoring, partnering or supporting our work, there is a place for you in the Savannah community.</p>
         <div class="cta-actions">
-            <a href="{% url 'programme_application' %}" class="btn btn-primary">Apply to a Program</a>
-            <a href="{% url 'donate' %}" class="btn btn-outline">Fund a Scholarship</a>
+            <a href="{% url 'contact' %}" class="btn btn-primary">Get Involved</a>
+            <a href="{% url 'contact' %}" class="btn btn-outline">Partner With Us</a>
         </div>
+        <p style="margin-top:20px;font-size:0.9rem;">Programme schedules, eligibility requirements, funding arrangements and application opportunities will be published as individual initiatives are confirmed.</p>
     </div>
 </section>
 {% endblock %}
