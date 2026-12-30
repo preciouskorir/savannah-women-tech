@@ -56,3 +56,24 @@ class ProgrammeApplicationTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(ProgrammeApplication.objects.count(), 0)
         self.assertIn("consent", response.context["form"].errors)
+
+
+
+class CanonicalHostRedirectTests(TestCase):
+    def test_apex_domain_redirects_to_www_and_preserves_path_and_query(self):
+        response = self.client.get(
+            "/events/?source=test",
+            HTTP_HOST="savannahwomentech.org",
+        )
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(
+            response["Location"],
+            "https://www.savannahwomentech.org/events/?source=test",
+        )
+
+    def test_www_domain_does_not_redirect(self):
+        response = self.client.get(
+            "/",
+            HTTP_HOST="www.savannahwomentech.org",
+        )
+        self.assertEqual(response.status_code, 200)
