@@ -1,15 +1,134 @@
 {% extends 'website/base.html' %}
-{% load static %}
-{% block title %}Volunteer{% endblock %}
+{% block title %}Volunteer with Savannah Women Tech{% endblock %}
+{% block meta_description %}Volunteer with Savannah Women Tech in the United Kingdom, Kenya and beyond. Share your skills in digital inclusion, AI, mentoring, events, communications and community outreach.{% endblock %}
+
+{% block extra_css %}
+<style>
+.volunteer-section { padding: 64px 20px 88px; background: #f8f7f2; }
+.volunteer-container { max-width: 900px; margin: 0 auto; }
+.volunteer-intro { max-width: 760px; margin: 0 auto 34px; text-align: center; color: #596273; line-height: 1.75; }
+.volunteer-opportunities { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 16px; margin: 30px 0 42px; }
+.volunteer-opportunity { background: white; border-radius: 12px; padding: 20px; border: 1px solid #e7e8e7; }
+.volunteer-opportunity h3 { color: #1B263B; margin: 0 0 8px; font-size: 1.05rem; }
+.volunteer-opportunity p { color: #596273; line-height: 1.6; margin: 0; font-size: .94rem; }
+.volunteer-card { background: white; border-radius: 16px; padding: 36px; box-shadow: 0 12px 36px rgba(27,38,59,.08); }
+.volunteer-card h2 { color: #1B263B; margin: 0 0 10px; }
+.volunteer-card > p { color: #596273; line-height: 1.7; margin-bottom: 26px; }
+.volunteer-form .field { margin-bottom: 20px; }
+.volunteer-form label { display: block; color: #1B263B; font-weight: 600; margin-bottom: 8px; }
+.volunteer-form input:not([type=checkbox]), .volunteer-form textarea { width: 100%; padding: 13px 14px; border: 1px solid #d8dce2; border-radius: 8px; font: inherit; box-sizing: border-box; }
+.volunteer-form input:focus, .volunteer-form textarea:focus { outline: 2px solid #006D77; border-color: #006D77; }
+.volunteer-form .consent { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.volunteer-form .consent input { margin-top: 5px; }
+.volunteer-form .errorlist { color: #a12626; margin: 6px 0 0; padding-left: 20px; }
+.volunteer-alert { padding: 14px 16px; border-radius: 8px; margin-bottom: 20px; background: #e8f4ef; color: #185b43; }
+.volunteer-submit { border: 0; border-radius: 8px; background: #006D77; color: #fff; padding: 14px 24px; font: inherit; font-weight: 700; cursor: pointer; }
+.volunteer-submit:hover { background: #1B263B; }
+.volunteer-note { margin-top: 18px; color: #687386; font-size: .9rem; line-height: 1.6; }
+@media (max-width: 600px) { .volunteer-card { padding: 24px 18px; } }
+</style>
+{% endblock %}
+
 {% block content %}
 <section class="page-hero">
     <div class="page-hero-inner">
         <h1>Become a <span class="highlight">Volunteer</span></h1>
-        <p>Join our mission to empower women and young people through mentorship, teaching, and community support.</p>
+        <p>Share your time, skills and ideas. Help create opportunities for women and young people through technology, mentorship and community action.</p>
     </div>
 </section>
-<section style="padding: 96px 48px; text-align: center;">
-    <h2 style="font-family: var(--font-heading); color: var(--navy); margin-bottom: 16px;">Full page coming soon</h2>
-    <p style="color: var(--text-secondary);">We're building something amazing. Check back shortly.</p>
+
+<section class="volunteer-section">
+    <div class="volunteer-container">
+        <div class="volunteer-intro">
+            <p>Volunteers are an important part of Savannah Women Tech. Whether you have professional experience, practical skills or simply a willingness to contribute, there may be a way to get involved in our work across the United Kingdom, Kenya and beyond.</p>
+            <p>Tell us a little about yourself and how you would like to help. Our team will review your expression of interest and contact you when a suitable opportunity is available. Submitting this form does not guarantee a volunteer placement.</p>
+        </div>
+
+        <div class="volunteer-opportunities">
+            <div class="volunteer-opportunity">
+                <h3>Digital skills & AI</h3>
+                <p>Support digital confidence sessions, practical technology activities and AI literacy.</p>
+            </div>
+            <div class="volunteer-opportunity">
+                <h3>Mentorship & leadership</h3>
+                <p>Encourage learners and share professional knowledge, guidance and experience.</p>
+            </div>
+            <div class="volunteer-opportunity">
+                <h3>Events & outreach</h3>
+                <p>Help coordinate activities, connect with communities and support local initiatives.</p>
+            </div>
+            <div class="volunteer-opportunity">
+                <h3>Communications & fundraising</h3>
+                <p>Contribute to storytelling, social media, partnerships, research or resource mobilisation.</p>
+            </div>
+        </div>
+
+        <div class="volunteer-card">
+            <h2>Volunteer expression of interest</h2>
+            <p>Complete the form below. You can tell us about your skills, interests and the time you may be able to offer.</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="volunteer-alert" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" class="volunteer-form">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                <div class="field">
+                    <label for="{{ form.full_name.id_for_label }}">Full name</label>
+                    {{ form.full_name }}
+                    {{ form.full_name.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.email.id_for_label }}">Email address</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.phone.id_for_label }}">Phone number (optional)</label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.country.id_for_label }}">Country</label>
+                    {{ form.country }}
+                    {{ form.country.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.areas_of_interest.id_for_label }}">How would you like to contribute?</label>
+                    {{ form.areas_of_interest }}
+                    {{ form.areas_of_interest.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.availability.id_for_label }}">Your availability (optional)</label>
+                    {{ form.availability }}
+                    {{ form.availability.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.experience.id_for_label }}">Relevant skills or experience (optional)</label>
+                    {{ form.experience }}
+                    {{ form.experience.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.motivation.id_for_label }}">Why would you like to volunteer with us?</label>
+                    {{ form.motivation }}
+                    {{ form.motivation.errors }}
+                </div>
+                <div class="field">
+                    <label class="consent">
+                        {{ form.consent }}
+                        <span>I agree that Savannah Women Tech may use these details to review my volunteer application and contact me about volunteering.</span>
+                    </label>
+                    {{ form.consent.errors }}
+                </div>
+
+                <button type="submit" class="volunteer-submit">Submit volunteer interest</button>
+            </form>
+            <p class="volunteer-note">Please provide accurate contact details. Do not include sensitive personal, financial or identity information in this form. We will use your information to review your expression of interest and contact you about volunteering.</p>
+        </div>
+    </div>
 </section>
 {% endblock %}
