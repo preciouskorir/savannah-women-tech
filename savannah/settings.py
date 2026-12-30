@@ -85,10 +85,7 @@ if DEBUG:
 CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(CSRF_TRUSTED_ORIGINS))
 
 # Azure App Service terminates TLS at the front end and forwards the original
-# scheme in X-Forwarded-Proto, which Django ignores by default. Without this,
-# request.is_secure() is False, so a browser posting to the admin over HTTPS
-# sends "Origin: https://<host>" while Django expects "http://<host>" and the
-# login fails CSRF verification.
+# scheme in X-Forwarded-Proto, which Django ignores by default.
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 if not DEBUG:
@@ -96,10 +93,6 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_SECURE_HSTS_SECONDS', '3600'))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    # App Service already redirects HTTP to HTTPS at the front end, and turning
-    # this on makes the platform's internal health probe follow a redirect
-    # instead of seeing a 200. Enable only if you front the app with a proxy
-    # that forwards X-Forwarded-Proto correctly.
     SECURE_SSL_REDIRECT = _env_bool('DJANGO_SECURE_SSL_REDIRECT', default=False)
 
 
@@ -117,6 +110,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'savannah.middleware.CanonicalHostMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -147,8 +141,6 @@ WSGI_APPLICATION = 'savannah.wsgi.application'
 
 
 # Database
-# https://docs.djangoproject.com/en/6.0/ref/settings/#databases
-
 # Use Neon PostgreSQL in Azure when DATABASE_URL is configured.
 # Keep SQLite as a local-development fallback.
 DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
@@ -173,7 +165,6 @@ else:
 
 
 # Password validation
-# https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -192,26 +183,17 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 # Internationalization
-# https://docs.djangoproject.com/en/6.0/topics/i18n/
 
 LANGUAGE_CODE = 'en-us'
-
 TIME_ZONE = 'UTC'
-
 USE_I18N = True
-
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.0/howto/static-files/
-
-# Static files (CSS, JavaScript, Images)
+# Static files
 
 STATIC_URL = "/static/"
-
 STATIC_ROOT = BASE_DIR / "staticfiles"
-
 STATICFILES_DIRS = [
     BASE_DIR / "website/static",
 ]
@@ -221,8 +203,6 @@ STORAGES = {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
     },
     'staticfiles': {
-        # Non-manifest storage: templates reference a few optional images that
-        # are not committed, and manifest storage would raise on those.
         'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
     },
 }
@@ -230,9 +210,7 @@ STORAGES = {
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# App Service captures stdout/stderr into /home/LogFiles and the log stream, so
-# a console handler is all that is needed. Without this, DEBUG=False hides most
-# of what the app is doing.
+# App Service captures stdout/stderr into /home/LogFiles and the log stream.
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
