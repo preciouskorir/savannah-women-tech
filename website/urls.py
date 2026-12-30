@@ -8,6 +8,7 @@ urlpatterns = [
     path('programmes/apply/', views.programme_application, name='programme_application'),
     path('events/', views.events, name='events'),
     path('blog/', views.blog, name='blog'),
+    path('blog/women-and-ai-shaping-the-future-of-technology/', views.blog_women_ai, name='blog_women_ai'),
     path('gallery/', views.gallery, name='gallery'),
     path('volunteer/', views.volunteer, name='volunteer'),
     path('contact/', views.contact, name='contact'),
