@@ -1,8 +1,19 @@
 from django.contrib import messages
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
 
 from .forms import MembershipApplicationForm, ProgrammeApplicationForm, VolunteerApplicationForm
 from .models import ProgrammeApplication, VolunteerApplication
+
+
+def robots_txt(request):
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        "Sitemap: https://www.savannahwomentech.org/sitemap.xml\n"
+    )
+    return HttpResponse(content, content_type="text/plain; charset=utf-8")
 
 
 def home(request):
